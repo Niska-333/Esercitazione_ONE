@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eleonora Nobili</title>
+  <meta name="description" content="Eleonora Nobili, studentessa di Design a San Marino.">
+  <link rel="icon" href="img/logo.svg?v=2" type="image/svg+xml">
+  <!-- L'intro parte solo se JavaScript è attivo, l'utente accetta le animazioni
+       e il link non punta a una sezione precisa (es. index.html#chi-sono) -->
+  <script>
+    // Animazioni spente: dal sistema (riduci movimento) o dal pulsante "Versione senza animazioni"
+    var fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try { fermo = fermo || localStorage.getItem('senza-animazioni') === 'si'; } catch (e) {}
+    if (!location.hash && !fermo) {
+      document.documentElement.classList.add('con-intro');
+    }
+    // Freccia e comparsa dei contenuti durante lo scorrimento
+    if (!fermo) {
+      document.documentElement.classList.add('con-scroll');
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ACCESSIBILITÀ: primi elementi letti dai lettori di schermo; si vedono solo premendo Tab -->
+  <a class="aiuto" href="#contenuto">Vai al contenuto</a>
+  <button class="aiuto aiuto-animazioni" type="button">Versione senza animazioni</button>
+
+  <!-- ANIMAZIONE INIZIALE -->
+  <div class="intro" aria-hidden="true">
+    <span class="intro-parola"><span class="intro-specchio">E</span><span class="intro-resto">leonora</span></span>
+    <span class="intro-parola"><span>N</span><span class="intro-resto">obili</span></span>
+  </div>
+
+  <div class="pagina">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="griglia">
+        <a class="logo" href="index.html" aria-label="Eleonora Nobili, home">
+          <!-- img/logo.svg inserito qui per poterne colorare lo sfondo da CSS -->
+          <svg viewBox="0 0 30 30" aria-hidden="true">
+            <rect class="logo-sfondo" width="30" height="30"/>
+            <path class="logo-lettere" d="M14.53,4.69v21.05c0,.87-.28,1.59-.85,2.14-.56.55-1.29.83-2.16.83H0v-5.56h8.51v-5.45H.82c-.29,0-.57-.03-.82-.11v-5.18c.25-.08.53-.11.82-.11h7.69v-5.22H0V1.68h11.52c.87,0,1.6.28,2.16.85.57.56.85,1.28.85,2.16Z"/>
+            <path class="logo-lettere" d="M30,27.23l-9.54-14.02.36,12.87c.02.88-.25,1.6-.81,2.17-.57.56-1.3.85-2.2.85s-1.6-.29-2.17-.85c-.56-.57-.85-1.29-.85-2.17V4.65c0-1.13.31-1.98.91-2.53.61-.55,1.27-.83,1.99-.83s1.33.2,1.74.6c.41.4.78.87,1.12,1.41l9.45,14.47v9.46Z"/>
+          </svg>
+        </a>
+
+        <button class="menu-bottone" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><i></i><i></i><i></i></button>
+
+        <nav class="menu" id="menu" aria-label="Principale">
+          <a href="#chi-sono">Chi sono</a>
+          <a href="#cosa-faccio">Cosa faccio</a>
+          <a href="#interessi">Interessi</a>
+          <a href="#altro">Altro</a>
+          <a href="#per-saperne-di-piu">Per saperne di più</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenuto" tabindex="-1">
+      <!-- Prima schermata: resta ferma mentre passa la freccia -->
+      <div class="scena">
+        <span class="ancora ancora-chi-sono" id="chi-sono"></span>
+        <div class="scena-corpo">
+        <div class="scena-pagina">
+          <!-- HERO -->
+          <section class="hero">
+            <img class="hero-foto" src="img/foto_1bn.png" width="1400" height="800" alt="Ritratto in bianco e nero di Eleonora Nobili">
+            <div class="hero-nome">
+              <h1><span>Eleonora</span> <span>Nobili</span></h1>
+            </div>
+          </section>
+
+          <!-- CHI SONO -->
+          <section class="chi-sono" aria-labelledby="titolo-chi-sono">
+            <div class="griglia">
+              <h2 class="etichetta" id="titolo-chi-sono">Chi sono ...</h2>
+              <p>Ciao, sono Eleonora Nobili. Ho 22 anni, frequento la triennale di Design a San Marino e provo a mettere un po’ di ordine nelle idee.</p>
+            </div>
+          </section>
+        </div>
+        </div>
+      </div>
+
+      <!-- FRECCIA che attraversa lo schermo da sinistra (mossa da script.js) -->
+      <div class="freccia" aria-hidden="true"></div>
+
+      <!-- Seconda schermata: si apre dietro la coda della freccia -->
+      <div class="scena">
+        <span class="ancora" id="cosa-faccio"></span>
+        <div class="scena-corpo">
+
+        <!-- COSA FACCIO -->
+        <section class="scena-pagina cosa-faccio" aria-labelledby="titolo-cosa-faccio">
+          <div class="griglia">
+            <p class="etichetta appare">Cosa faccio ...</p>
+            <h2 class="appare" id="titolo-cosa-faccio">Formazione &amp; lavoro</h2>
+          </div>
+          <div class="tappe">
+            <article class="tappa tappa-1 griglia">
+              <div class="tappa-foto appare">
+                <img src="img/foto_2bn.jpeg" width="1500" height="2000" alt="Stampa incorniciata di un ritratto femminile, appesa a una parete">
+                <img class="foto-colore" src="img/foto_2.jpeg" alt="">
+              </div>
+              <div class="tappa-testo appare">
+                <h3 class="anno">2023</h3>
+                <p>La mia formazione parte dal diploma in Arti Figurative presso il Liceo Artistico Mengaroni di Pesaro, dove ho costruito le basi del mio approccio creativo e pratico.</p>
+              </div>
+            </article>
+
+            <article class="tappa tappa-2 griglia">
+              <div class="tappa-foto appare">
+                <img src="img/foto_3bn.jpg" width="720" height="900" alt="Cocktail decorato con una fetta di agrume essiccata e un rametto fiorito">
+                <img class="foto-colore" src="img/foto_3.jpg" alt="">
+              </div>
+              <div class="tappa-testo appare">
+                <h3 class="anno">2023</h3>
+                <p>In seguito, ho deciso di concedere una parentesi al mio percorso di studi per seguire un corso barman ed entrare nel vivo del mestiere, scoprendo una sincera passione per tutto ciò che ruota al mondo della miscelazione.</p>
+              </div>
+            </article>
+
+            <article class="tappa tappa-3 griglia">
+              <div class="tappa-foto appare">
+                <img src="img/Foto_4bn.jpg" width="1281" height="1281" alt="Laboratorio con banchi da lavoro, attrezzi e soffitto ad archi">
+                <img class="foto-colore" src="img/foto_4.jpeg" alt="">
+              </div>
+              <div class="tappa-testo appare">
+                <h3 class="anno">2025</h3>
+                <p>In seguito, ho deciso di tornare sui libri e dare nuovo slancio ai miei studi con l'iscrizione all'università.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+        </div>
+      </div>
+
+      <!-- FRECCIA da destra -->
+      <div class="freccia freccia-destra" aria-hidden="true"></div>
+
+      <!-- Terza schermata -->
+      <div class="scena">
+        <span class="ancora" id="interessi"></span>
+        <div class="scena-corpo scena-galleria">
+
+        <!-- INTERESSI -->
+        <section class="scena-pagina interessi" aria-labelledby="titolo-interessi">
+          <div class="griglia">
+            <p class="etichetta appare">Interessi ...</p>
+            <h2 class="appare" id="titolo-interessi">Quali sono i miei interessi nel&nbsp;Design</h2>
+            <p class="interessi-testo appare">Attualmente, nel mio percorso universitario, quindi nell’ambito del Design, sto sviluppando interesse per la parte grafica e comunicativa. Allo stesso tempo, mi attraggono particolarmente i progetti capaci di raccontare storie attraverso un linguaggio ironico e originale, così come quelli che affrontano temi legati al benessere animale e alla sostenibilità ambientale.</p>
+          </div>
+
+          <!-- GALLERIA: si sposta in orizzontale mentre si scorre.
+               In img/web ci sono copie alleggerite degli originali -->
+          <div class="galleria" role="group" aria-label="Galleria: sei immagini e un video">
+            <div class="galleria-finestra">
+              <div class="galleria-fila">
+                <button class="scheda appare" type="button" aria-label="Ingrandisci: Modellino con archi di strisce metalliche su una base nera">
+                  <img src="img/web/foto_5bn.jpg" width="2000" height="1332" alt="Modellino con archi di strisce metalliche su una base nera">
+                  <img class="foto-colore" src="img/web/foto_5.jpg" alt="">
+                </button>
+                <button class="scheda appare" type="button" aria-label="Ingrandisci: Tre manifesti “Grab it and go” esposti davanti a un muro di edera">
+                  <img src="img/web/foto_6bn.jpg" width="2000" height="1500" alt="Tre manifesti “Grab it and go” esposti davanti a un muro di edera">
+                  <img class="foto-colore" src="img/web/foto_6.jpg" alt="">
+                </button>
+                <button class="scheda appare" type="button" aria-label="Ingrandisci: Pianta di edera che esce da un vaso con le radici a vista">
+                  <img src="img/web/foto_7bn.jpg" width="2000" height="1333" alt="Pianta di edera che esce da un vaso con le radici a vista">
+                  <img class="foto-colore" src="img/web/foto_7.jpg" alt="">
+                </button>
+                <button class="scheda appare" type="button" aria-label="Ingrandisci: Maschera da sci appoggiata su un tavolo innevato">
+                  <img src="img/web/foto_8bn.jpg" width="1663" height="1248" alt="Maschera da sci appoggiata su un tavolo innevato">
+                  <img class="foto-colore" src="img/web/foto_8.jpg" alt="">
+                </button>
+                <button class="scheda appare" type="button" aria-label="Ingrandisci: Illustrazione di una macchina da cucire Necchi Brio">
+                  <img src="img/web/foto_9bn.jpg" width="2000" height="1482" alt="Illustrazione di una macchina da cucire Necchi Brio">
+                  <img class="foto-colore" src="img/web/foto_9.jpg" alt="">
+                </button>
+                <button class="scheda appare" type="button" aria-label="Ingrandisci: Fotografia astratta di una luce sfocata su fondo scuro">
+                  <img src="img/web/foto_10bn.jpg" width="1630" height="2000" alt="Fotografia astratta di una luce sfocata su fondo scuro">
+                  <img class="foto-colore" src="img/web/foto_10.jpg" alt="">
+                </button>
+                <button class="scheda appare" type="button" aria-label="Ingrandisci il video: Ciò che si vede e ciò che si sente">
+                  <video src="img/web/foto_11.mp4" poster="img/web/foto_11_copertina.jpg" width="1280" height="720" muted loop playsinline preload="metadata"></video>
+                </button>
+              </div>
+            </div>
+            <!-- Si vede solo sugli schermi touch -->
+            <p class="nota-tocco appare">Schiaccia 2 volte per osservare meglio</p>
+          </div>
+        </section>
+        </div>
+      </div>
+
+      <!-- PROGETTI DA CUI MI FACCIO ISPIRARE -->
+      <div class="prima-di-altro">
+      <section class="progetti" aria-labelledby="titolo-progetti">
+        <div class="griglia">
+          <h2 class="appare" id="titolo-progetti">Progetti da cui mi faccio ispirare</h2>
+            <figure class="progetto progetto-1 appare">
+              <div class="progetto-foto">
+                <img src="img/foto_12bn.jpg" width="1280" height="896" alt="Programma della stagione 2022-2023 dell’Orchestra Sinfonica di Milano, aperto su una sedia di metallo">
+                <img class="foto-colore" src="img/foto_12.webp" alt="">
+              </div>
+              <figcaption>Rebranding Orchestra Sinfonica di Milano - Landor &amp; Fitch Milano</figcaption>
+            </figure>
+          <div class="progetti-destra">
+            <figure class="progetto progetto-2 appare">
+              <div class="progetto-foto">
+                <img src="img/foto_13bn.jpg" width="1024" height="1024" alt="Mattoni ricavati da tessuti riciclati">
+                <img class="foto-colore" src="img/foto_13.jpeg" alt="">
+              </div>
+              <figcaption>FabBrick - Clarisse Merlet</figcaption>
+            </figure>
+            <figure class="progetto progetto-3 appare">
+              <div class="progetto-foto">
+                <img src="img/foto_14bn.jpg" width="1280" height="642" alt="Un mucchio di vestiti, una sedia coperta di vestiti e la poltrona che li raccoglie">
+                <img class="foto-colore" src="img/foto_14.jpeg" alt="">
+              </div>
+              <figcaption>Laundry Chair - Simone Giertz</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- DUE FRECCE trasparenti, da sinistra e da destra (mosse da script.js) -->
+      <div class="frecce-incrociate" aria-hidden="true"></div>
+
+      <!-- ALTRO -->
+      <div class="scena-altro">
+        <span class="ancora-altro" id="altro"></span>
+        <section class="altro" aria-labelledby="titolo-altro">
+          <div class="griglia altro-riga altro-prima">
+            <div class="altro-titolo">
+              <p class="etichetta appare">Altro ...</p>
+              <h2 class="appare" id="titolo-altro">Cos’altro si<br>può dire</h2>
+            </div>
+            <div class="progetto-foto altro-foto appare">
+              <img src="img/web/foto_15bn.jpg" width="2000" height="1500" alt="Due ragazze sedute su un prato in collina, di spalle, davanti a un panorama di montagne">
+              <img class="foto-colore" src="img/web/foto_15.jpg" alt="">
+            </div>
+          </div>
+
+          <div class="griglia altro-riga altro-seconda">
+            <div class="progetto-foto altro-foto appare">
+              <img src="img/foto_16bn.jpg" alt="Ciotola di noodles con verdure e semi di sesamo, vista dall’alto">
+              <img class="foto-colore" src="img/foto_16.jpg" alt="">
+            </div>
+            <p class="altro-testo appare">Oltre allo studio, mi piace viaggiare, scoprire nuove città e provare cibi diversi. Mi piace anche fare escursioni in montagna, mentre non ho un particolare legame con il mare. Negli ultimi anni ho riscoperto anche il piacere di andare al cinema e godermi i film sul grande schermo. Un altro mio interesse è la cucina, dove mi piace sperimentare e provare nuovi sapori, soprattutto da quando ho smesso di mangiare carne.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- CITAZIONE -->
+      <section class="citazione" aria-label="Citazione">
+        <figure class="griglia">
+          <blockquote class="appare">“... faccio ciò che non posso fare, <br>per imparare come farlo ...”</blockquote>
+          <figcaption class="appare">Vincent Van Gogh</figcaption>
+        </figure>
+      </section>
+
+      <!-- PER SAPERNE DI PIÙ -->
+      <section class="contatti" id="per-saperne-di-piu" aria-labelledby="titolo-contatti">
+        <h2 class="etichetta appare" id="titolo-contatti">Per saperne di più ...</h2>
+        <p class="parliamone appare"><a href="mailto:info@eleonoranobili.com" aria-label="Parliamone: scrivi una email">PARLIAMONE</a></p>
+        <p class="email appare"><a href="mailto:info@eleonoranobili.com">info@eleonoranobili.com</a></p>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-riga"></div>
+      <div class="griglia">
+        <!-- Aggiungi href="..." quando le due pagine esisteranno -->
+        <ul class="footer-note">
+          <li>© 2026 Eleonora Nobili</li>
+          <li><a>Privacy policy</a></li>
+          <li><a>Cookies policy</a></li>
+        </ul>
+        <!-- Sostituisci i primi due indirizzi con quelli dei tuoi profili -->
+        <ul class="footer-link">
+          <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram<span class="solo-lettura"> (si apre in una nuova scheda)</span></a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn<span class="solo-lettura"> (si apre in una nuova scheda)</span></a></li>
+          <li><a href="#">Torna su</a></li>
+        </ul>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- TENDA rossa a 6 strisce orizzontali per i link del menu e "Torna su" (mossa da script.js) -->
+  <div class="tenda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- INGRANDIMENTO di foto e video (riempito da script.js) -->
+  <dialog class="lente" aria-label="Immagine ingrandita">
+    <button class="lente-chiudi" type="button" aria-label="Chiudi">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+    </button>
+    <div class="lente-contenuto"></div>
+  </dialog>
+
+  <script src="script.js" onerror="document.documentElement.classList.remove('con-intro', 'con-scroll')"></script>
+</body>
+</html>

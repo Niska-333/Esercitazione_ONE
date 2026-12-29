@@ -1,0 +1,728 @@
+/* ---------- FONT ---------- */
+@font-face {
+  font-family: "National Park";
+  src: url("font/National_Park/NationalPark-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("font/Nunito/Nunito-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Didact Gothic";
+  src: url("font/Didact_Gothic/DidactGothic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("font/Plus_Jakarta_Sans/PlusJakartaSans-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Comfortaa";
+  src: url("font/Comfortaa/Comfortaa-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+/* ---------- VARIABILI ---------- */
+:root {
+  --scuro: #333333;
+  --grigio: #666666;
+  --grigio-chiaro: #D9D9D9;
+  --grigio-testo: #D5D5D5;
+  --chiaro: #F5F5F5;
+  --rosso: #DC5342;
+
+  --margine: 40px;
+  --spazio: 20px;          /* spazio tra le colonne */
+  --header: 99px;
+  --corsa: 210vh;          /* quanto si scorre mentre passa la freccia: più alto = più lenta */
+  --corsa-altro: 170vh;    /* lo stesso per le due frecce verso Altro */
+  --titolo: calc(64px + 4pt);   /* titoli delle pagine */
+  --testo-minimo: 16pt;    /* nessun testo sotto questa misura */
+}
+
+/* ---------- BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--scuro);
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  color: var(--scuro);
+  font-family: "Didact Gothic", sans-serif;
+  font-size: var(--testo-minimo);
+}
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--rosso); outline-offset: 6px; }
+
+/* ---------- ACCESSIBILITÀ ---------- */
+/* Testo per i lettori di schermo, invisibile sulla pagina */
+.solo-lettura {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Fuori dallo schermo finché non si raggiungono con il tasto Tab */
+.aiuto {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: #000;
+  color: #fff;
+  font: 600 var(--testo-minimo) "Nunito", sans-serif;
+  cursor: pointer;
+}
+.aiuto:not(:focus) { transform: translateY(-300%); }
+.aiuto:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+
+/* 12 colonne, margini laterali di 40px */
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--spazio);
+  padding-inline: var(--margine);
+}
+
+.etichetta {
+  color: var(--rosso);
+  font-family: "Nunito", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.pagina { position: relative; background: var(--chiaro); }
+
+/* ---------- HEADER ---------- */
+.header {
+  position: relative;
+  z-index: 2;
+  background: var(--scuro);
+  color: var(--grigio-chiaro);
+}
+.header .griglia { height: var(--header); align-items: center; }
+
+.logo { grid-column: 1 / span 1; width: 57px; }
+.logo svg { display: block; width: 100%; border-radius: 16px; }
+.logo-sfondo { fill: #000; }
+.logo-lettere { fill: #fff; }
+
+.menu {
+  grid-column: 4 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(28px, 4vw, 64px);   /* spazio costante tra le voci */
+  font-family: "Nunito", sans-serif;
+  font-size: var(--testo-minimo);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.menu a { transition: color .2s; }
+.menu a:hover { color: var(--rosso); }
+.menu-bottone { display: none; }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  height: calc(100vh - var(--header));
+  height: calc(100svh - var(--header));
+  min-height: 460px;
+  overflow: hidden;
+  background: #9a9a9a;
+}
+/* La foto è più grande del riquadro (zoom) e spostata:
+   il viso resta sempre al centro-destra */
+.hero-foto {
+  position: absolute;
+  left: -28%;
+  top: -16%;
+  width: 130%;
+  height: 133%;
+  object-fit: cover;
+  object-position: 69% 45%;
+  transform-origin: 69% 45%;
+}
+/* Il nome occupa tutte le 12 colonne: la dimensione dipende dalla larghezza */
+.hero-nome {
+  position: absolute;
+  inset: auto var(--margine) 0;
+  container-type: inline-size;
+}
+.hero h1 {
+  color: var(--chiaro);
+  font-family: "National Park", sans-serif;
+  font-weight: 800;
+  font-size: calc(100cqw / 7.174);   /* 7.174 = larghezza della scritta in em */
+  line-height: 1;
+  margin: 0 0 -.205em -.08em;        /* taglia la base delle lettere sul bordo della foto */
+  white-space: nowrap;
+}
+
+/* ---------- CHI SONO ---------- */
+.chi-sono {
+  padding-block: 120px 125px;
+  background: var(--chiaro);
+  text-align: center;
+}
+.chi-sono .etichetta { grid-column: 1 / -1; }
+.chi-sono p {
+  grid-column: 3 / span 8;
+  margin-top: 56px;
+  font-size: 32px;
+  line-height: 1.15;
+  justify-self: center;
+  max-width: 836px;         /* stessi a capo del layout */
+}
+
+/* ---------- COSA FACCIO ---------- */
+.cosa-faccio {
+  padding-block: 108px 110px;
+  background: var(--grigio);
+  color: var(--grigio-testo);
+}
+.cosa-faccio .etichetta,
+.cosa-faccio h2 { grid-column: 1 / -1; text-align: center; }
+.cosa-faccio .etichetta { font-size: 20px; }
+.cosa-faccio h2 {
+  margin-top: 24px;
+  font-family: "National Park", sans-serif;
+  font-size: var(--titolo);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tappe { display: grid; row-gap: 180px; margin-top: 120px; }
+.tappa { align-items: center; }
+.tappa > * { grid-row: 1; }
+.tappa-foto {
+  grid-column: 1 / span 5;
+  position: relative;
+  aspect-ratio: 556 / 392;
+  overflow: hidden;         /* l'ingrandimento resta dentro il riquadro */
+}
+.tappa-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .7s ease;
+}
+/* La foto a colori sta sopra quella in bianco e nero e appare col mouse */
+.foto-colore { opacity: 0; }
+@media (hover: hover) {
+  .tappa-foto:hover img { transform: scale(1.04); }
+  .tappa-foto:hover .foto-colore { opacity: 1; }
+}
+.tappa-testo { grid-column: 6 / span 6; }
+.tappa-2 .tappa-foto { grid-column: 8 / span 5; }
+.tappa-2 .tappa-testo { grid-column: 1 / span 6; }
+/* Parte di foto visibile nel ritaglio */
+.tappa-1 .tappa-foto img { object-position: 50% 67%; }
+.tappa-2 .tappa-foto img { object-position: 50% 45%; }
+.tappa-3 .tappa-foto img { object-position: 50% 27%; }
+
+.anno {
+  width: fit-content;
+  margin: 0 0 4px;
+  padding: 4px 11px;
+  border-radius: 16px;
+  background: var(--grigio-testo);
+  color: var(--rosso);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 23px;
+}
+.tappa-testo p { font-size: 32px; line-height: 44px; }
+
+/* ---------- INTERESSI ---------- */
+.interessi {
+  padding-block: 108px calc(max(110px, 15vh) + var(--aggiunta, 0px));   /* --aggiunta: vedi script.js */
+  background: var(--scuro);
+  color: var(--grigio-testo);
+}
+.interessi .etichetta { grid-column: 1 / -1; font-size: 20px; }
+.interessi h2 {
+  grid-column: 1 / span 8;
+  margin-top: 16px;
+  font-family: "National Park", sans-serif;
+  font-size: var(--titolo);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.interessi-testo {
+  grid-column: 5 / -1;
+  margin-top: 40px;
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.galleria { margin-top: 160px; padding-inline: var(--margine); }
+.galleria-finestra { overflow-x: auto; }              /* senza animazioni si scorre a mano */
+.con-scroll .galleria-finestra { overflow: clip; }
+.galleria-fila { display: flex; gap: var(--spazio); will-change: transform; }
+.scheda {
+  --colonne: 5;
+  position: relative;
+  flex: 0 0 calc((100% - 11 * var(--spazio)) / 12 * var(--colonne) + (var(--colonne) - 1) * var(--spazio));
+  aspect-ratio: 556 / 400;
+  padding: 0;
+  border: 0;
+  background: #000;
+  overflow: hidden;
+  cursor: default;
+}
+.scheda:focus-visible { outline-offset: -4px; outline-width: 4px; }
+.scheda img, .scheda video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .7s ease, filter .7s ease;
+}
+.scheda video { object-fit: contain; filter: grayscale(1); }   /* intero: il titolo iniziale è largo */
+@media (hover: hover) {
+  .scheda:hover img, .scheda:hover video { transform: scale(1.04); }
+  .scheda:hover .foto-colore { opacity: 1; }
+  .scheda:hover video { filter: grayscale(0); }
+}
+
+/* Con le animazioni la pagina sta tutta in una schermata:
+   le foto prendono l'altezza che resta (--altezza-foto, da script.js) */
+.con-scroll .interessi {
+  display: flex;
+  flex-direction: column;
+  padding-block: clamp(28px, 6vh, 72px) calc(clamp(28px, 6vh, 72px) + var(--aggiunta, 0px));
+}
+.con-scroll .interessi h2 { grid-column: 1 / -1; max-width: 14em; margin-top: 8px; line-height: 1.2; }   /* 14em = va a capo prima di "nel Design" */
+.con-scroll .interessi-testo { margin-top: 24px; }
+.con-scroll .galleria { margin-top: auto; padding-top: 32px; }
+.con-scroll .scheda {
+  flex: none;
+  height: var(--altezza-foto, 300px);
+  width: calc(var(--altezza-foto, 300px) * 556 / 400);
+}
+/* Schermi bassi e larghi: il testo sale accanto alla seconda riga del titolo */
+@media (max-height: 760px) and (min-width: 1200px) {
+  .con-scroll .interessi-testo { margin-top: -64px; }
+}
+/* Tutto ciò che si vede appare insieme, a .2s di distanza, senza dover scorrere */
+.con-scroll .insieme { filter: blur(14px); transition: opacity .7s ease-out, filter .7s ease-out; }
+.con-scroll .visibile .insieme { opacity: 1; filter: none; }
+.con-scroll .visibile .interessi-testo { transition-delay: .2s; }
+.con-scroll .visibile .nota-tocco,
+.con-scroll .visibile .scheda.insieme { transition-delay: .4s; }
+
+.nota-tocco { display: none; }
+
+/* ---------- PROGETTI ---------- */
+.progetti {
+  padding-bottom: 110px;    /* sopra c'è già lo spazio di .interessi */
+  background: var(--scuro);
+  color: var(--grigio-testo);
+}
+.progetti h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 48px;
+  font-family: "National Park", sans-serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* 620 = 290 + 40 (spazio con la didascalia) + 290 */
+.progetto { margin: 0; }
+.progetto-1, .progetti-destra { grid-column: span 6; }
+.progetto-foto { position: relative; height: 290px; overflow: hidden; }
+.progetto-1 .progetto-foto { height: 620px; }
+.progetto-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.22, 1, .36, 1), opacity .7s ease;
+}
+@media (hover: hover) {
+  .progetto-foto:hover img { transform: scale(1.04); }
+  .progetto-foto:hover .foto-colore { opacity: 1; }
+}
+.progetto-1 img { object-position: 45% 50%; }
+.progetto-2 img { object-position: 50% 37%; }
+.progetto figcaption {
+  padding-block: 8px;
+  font-family: "National Park", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+/* ---------- ALTRO ---------- */
+.altro {
+  display: grid;
+  align-content: center;
+  row-gap: 100px;
+  min-height: 100vh;
+  padding-block: 50px;
+  background: var(--grigio-testo);
+  color: var(--scuro);
+}
+.altro-riga { align-items: center; }
+.altro-titolo { grid-column: 2 / span 5; }
+.altro .etichetta { font-weight: 700; }
+.altro h2 {
+  margin-top: 16px;
+  font-family: "National Park", sans-serif;
+  font-size: var(--titolo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.altro-foto { grid-column: 7 / span 6; height: 400px; }
+.altro-seconda .altro-foto { grid-column: 1 / span 5; }
+.altro-seconda .altro-foto img { object-position: 50% 24%; }
+.altro-testo { grid-column: 6 / span 6; font-size: 22px; line-height: 1.3; }
+
+/* ---------- CITAZIONE ---------- */
+.citazione {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;         /* occupa tutto lo schermo */
+  padding-block: 120px;
+  background: rgb(0 0 0 / .6);
+  color: var(--chiaro);
+  text-align: center;
+}
+.citazione figure { margin: 0; }
+.citazione blockquote {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: "Comfortaa", sans-serif;
+  font-size: clamp(44px, 5vw, 110px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.citazione figcaption {
+  grid-column: 1 / -1;
+  margin-top: 32px;
+  color: var(--rosso);
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(30px, 2.8vw, 60px);
+  font-weight: 700;
+}
+
+/* ---------- PER SAPERNE DI PIÙ ---------- */
+.contatti {
+  padding: 100px var(--margine) 100px;
+  background: var(--scuro);
+  color: var(--chiaro);
+  text-align: center;
+}
+.contatti .etichetta { font-weight: 700; }
+.parliamone {
+  margin-top: 24px;
+  font-family: "National Park", sans-serif;
+  font-size: min(128px, (100vw - 2 * var(--margine)) / 6.6);   /* sul telefono si adatta alla larghezza */
+  font-weight: 600;
+  line-height: 1.2;
+}
+.contatti a, .footer a[href] { transition: color .3s; }
+.contatti a:hover, .footer a[href]:hover { color: var(--rosso); }
+.email { margin-top: 32px; font-family: "Nunito", sans-serif; font-size: 24px; font-weight: 400; }
+
+/* ---------- FOOTER ---------- */
+.footer {
+  padding-bottom: 64px;
+  background: var(--scuro);
+  color: var(--chiaro);
+  font-family: "Nunito", sans-serif;
+  font-size: 18px;
+}
+.footer-riga { height: 2px; margin: 0 var(--margine) 56px; background: var(--chiaro); }
+.footer ul { margin: 0; padding: 0; list-style: none; }
+.footer-note { grid-column: 2 / span 5; line-height: 33px; font-weight: 400; }
+.footer-link {
+  grid-column: 8 / span 4;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  line-height: 33px;
+  font-weight: 700;
+}
+
+/* ---------- DUE FRECCE VERSO ALTRO ----------
+   .progetti resta ferma in fondo, .altro è sovrapposta e ritagliata:
+   script.js fa entrare dai due lati prima le frecce trasparenti,
+   poi quelle a colore pieno, che sono la pagina .altro stessa. */
+.prima-di-altro, .scena-altro { position: relative; }
+.ancora-altro { position: absolute; top: 0; }
+.frecce-incrociate { display: none; }
+
+.con-scroll .prima-di-altro::after,
+.con-scroll .scena-altro::after { content: ""; display: block; height: var(--corsa-altro); }
+.con-scroll .progetti { padding-top: 72px; position: sticky; top: calc(100vh - var(--altezza, 200vh)); min-height: 100vh; }
+.con-scroll .scena-altro { margin-top: calc(-100vh - var(--corsa-altro)); pointer-events: none; }
+.con-scroll .ancora-altro { top: var(--corsa-altro); }
+.con-scroll .altro { position: sticky; top: 0; pointer-events: auto; clip-path: inset(0 100% 0 0); }   /* non visibility: i lettori di schermo la salterebbero */
+.con-scroll .frecce-incrociate {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background: rgb(213 213 213 / .6);   /* --grigio-testo al 60% */
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* ---------- TENDA ROSSA ---------- */
+.tenda { position: fixed; inset: 0; z-index: 5; display: none; overflow: hidden; }
+.tenda.attiva { display: flex; flex-direction: column; }
+.tenda i { flex: 1; margin-bottom: -1px; background: var(--rosso); transform-origin: top; }   /* -1px: nessun filo tra le strisce */
+.tenda i:last-child { margin-bottom: 0; }
+[tabindex="-1"]:focus { outline: none; }
+
+/* ---------- INGRANDIMENTO ---------- */
+.lente {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 72px var(--margine);
+  border: 0;
+  background: rgb(0 0 0 / .8);
+  cursor: default;
+  overflow: hidden;
+}
+.lente[open] { display: grid; place-items: center; }
+.lente::backdrop { background: none; }
+.lente-contenuto { display: grid; place-items: center; min-width: 0; }
+.lente-contenuto img, .lente-contenuto video {
+  display: block;
+  /* --formato = larghezza / altezza, lo imposta script.js */
+  width: min(1200px, 100vw - 2 * var(--margine), (100vh - 144px) * var(--formato));
+  height: auto;
+  aspect-ratio: var(--formato);
+  cursor: default;
+}
+.lente-chiudi {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: calc(var(--margine) - 12px);
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+}
+.lente-chiudi svg { display: block; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+.lente-chiudi:hover { color: var(--rosso); }
+.lente-chiudi:focus-visible { outline-offset: -2px; }
+.con-lente, .con-sosta, .con-tenda { overflow: hidden; }   /* con-sosta: pausa della galleria */
+
+/* ---------- TRANSIZIONE CON LA FRECCIA ----------
+   Ogni .scena si sovrappone alla precedente per tutta la --corsa.
+   In quel tratto la pagina che entra è ferma in cima (.scena-corpo) e
+   quella che esce è ferma in fondo (.scena-pagina): script.js muove
+   la freccia e ritaglia la pagina nuova lungo la sua coda. */
+.scena { position: relative; }
+.ancora { position: absolute; top: 0; }
+.freccia { display: none; }
+
+.con-scroll .scena { pointer-events: none; }
+.con-scroll .scena-corpo { position: sticky; top: 0; }
+.con-scroll .scena-pagina {
+  position: sticky;
+  top: calc(100vh - var(--altezza, 200vh));   /* si ferma quando si vede il fondo */
+  min-height: 100vh;
+  pointer-events: auto;
+}
+/* Spazio in più da scorrere (un padding non funzionerebbe con sticky) */
+.con-scroll .scena-corpo::after,
+.con-scroll .scena ~ .scena::after { content: ""; display: block; height: var(--corsa); }
+.con-scroll .scena-galleria::after { height: calc(var(--corsa-galleria, 0px) + 25vh); }
+.con-scroll .scena ~ .scena { margin-top: calc(-100vh - var(--corsa)); }
+.con-scroll .scena ~ .scena .scena-pagina { clip-path: inset(0 100% 0 0); }
+.con-scroll .ancora { top: var(--corsa); }
+.con-scroll .ancora-chi-sono { top: auto; bottom: var(--corsa); height: 100vh; }
+.con-scroll .freccia {
+  position: fixed;
+  top: 0;
+  left: 0;                  /* niente z-index: la pagina nuova deve coprire la coda */
+  display: block;
+  height: 100vh;
+  background: rgb(0 0 0 / .6);
+  pointer-events: none;
+  visibility: hidden;
+  will-change: transform;
+}
+.con-scroll .freccia-destra { background: rgb(51 51 51 / .6); }   /* --scuro al 60% */
+
+/* Comparsa per diffusione: opacità e sfocatura le calcola script.js,
+   la transizione serve solo ad ammorbidire gli scatti della rotella */
+.con-scroll .appare { opacity: 0; transition: opacity .25s ease-out, filter .25s ease-out; }
+
+/* ---------- ANIMAZIONE INIZIALE ---------- */
+.intro { display: none; }
+
+.con-intro, .con-intro body { overflow: hidden; }
+.con-intro .intro {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--scuro);
+  color: var(--chiaro);
+  font-family: "National Park", sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  visibility: hidden;       /* script.js la mostra a font caricato */
+}
+.con-intro .intro.pronta { visibility: visible; }
+.intro-parola { display: flex; white-space: nowrap; }
+.intro-parola + .intro-parola { margin-left: .08em; }
+.intro-specchio { transform: scaleX(-1); }
+.intro-resto { width: 0; overflow: hidden; }
+/* La pagina sta sopra l'intro, ma ritagliata a zero finché non si apre */
+.con-intro .pagina { z-index: 1; clip-path: inset(0 0 100% 0); }
+
+/* ---------- TOCCO (telefono e tablet) ----------
+   Un tocco: la foto passa a colori o torna in bianco e nero (classe messa da script.js).
+   Nella galleria due tocchi la ingrandiscono. */
+@media (hover: none), (max-width: 640px) {
+  .tappa-foto, .progetto-foto, .scheda { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .a-colori .foto-colore { opacity: 1; }
+  .scheda.a-colori video { filter: grayscale(0); }
+  .nota-tocco {
+    display: block;
+    padding-top: 10px;
+    font-family: "Nunito", sans-serif;
+    font-size: 18px;
+    line-height: 1.2;
+    text-align: right;
+  }
+}
+
+/* ---------- SCHERMI PICCOLI ---------- */
+@media (max-width: 960px) {
+  .logo { grid-column: 1 / span 4; }
+  .menu-bottone {
+    display: grid;
+    align-content: center;
+    row-gap: 7px;
+    grid-column: 7 / -1;
+    justify-self: end;
+    width: 48px;
+    height: 48px;
+    margin-right: -9px;       /* le linee arrivano al margine, l'area da toccare è più grande */
+    padding: 0 9px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  /* Menu a panino: tre linee sottili e stondate, che aperte diventano una X */
+  .menu-bottone i { height: 2px; border-radius: 2px; background: currentColor; transition: transform .3s, opacity .2s; }
+  .menu-bottone[aria-expanded="true"] i:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+  .menu-bottone[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+  .menu-bottone[aria-expanded="true"] i:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+  .menu {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 0 var(--margine) 24px;
+    background: var(--scuro);
+  }
+  .menu.aperto { display: flex; }
+  .menu a { padding-block: 10px; }
+  .chi-sono p { grid-column: 2 / span 10; }
+  .tappe { row-gap: 120px; }
+  .tappa { row-gap: 24px; }
+  .tappa .tappa-foto, .tappa .tappa-testo { grid-column: 1 / -1; grid-row: auto; }
+  .interessi h2 { grid-column: 1 / -1; }
+  .interessi-testo { grid-column: 3 / -1; }
+  .galleria { margin-top: 96px; }
+  .scheda { --colonne: 7; }
+  .progetto-1, .progetti-destra { grid-column: 1 / -1; }
+  .progetti-destra, .progetti .griglia { row-gap: 24px; }
+  .progetti-destra { display: grid; }
+  .progetto-foto, .progetto-1 .progetto-foto { height: auto; aspect-ratio: 670 / 380; }
+  .progetto-1 .progetto-foto { aspect-ratio: 1280 / 896; }
+  .altro-riga { row-gap: 40px; }
+  .altro { row-gap: 72px; }
+  .altro-titolo, .altro-foto, .altro-seconda .altro-foto, .altro-testo { grid-column: 1 / -1; }
+  .footer-note { grid-column: 1 / span 6; }
+  .footer-link { grid-column: 7 / -1; }
+}
+
+@media (max-width: 640px) {
+  :root { --margine: 20px; --spazio: 10px; --header: 80px; --titolo: calc(44px + 4pt); }
+  .logo { width: 48px; }
+  .hero-foto { left: -15%; top: -4%; width: 118%; height: 108%; }
+  .chi-sono { padding-block: 72px 80px; }
+  .chi-sono p { grid-column: 1 / -1; margin-top: 32px; font-size: 24px; line-height: 1.25; }
+  .cosa-faccio { padding-block: 72px 80px; }
+  .cosa-faccio h2 { margin-top: 16px; line-height: 1.1; }
+  /* Foto 2 e foto 3 affiancate, foto 4 sotto a tutta larghezza; sotto ogni foto anno e testo */
+  .tappe {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 16px;
+    margin-top: 48px;
+    padding-inline: var(--margine);
+  }
+  .tappa { display: block; padding: 0; }
+  .tappa-3 { grid-column: 1 / -1; }
+  .tappa-1 .tappa-foto, .tappa-2 .tappa-foto { aspect-ratio: 4 / 5; }
+  .tappa-1 .tappa-foto img { object-position: 50% 62%; }
+  .tappa-testo { margin-top: 16px; }
+  .tappa-testo p { margin-top: 8px; font-size: 18px; line-height: 1.35; }
+  .tappa-3 .tappa-testo p { font-size: var(--testo-minimo); }
+  .interessi { padding-top: 72px; }
+  .interessi h2 { line-height: 1.15; }
+  .interessi-testo { grid-column: 1 / -1; margin-top: 32px; }
+  .con-scroll .interessi h2 { font-size: min(var(--titolo), 6.4vh); line-height: 1.12; }
+  .con-scroll .interessi-testo { margin-top: 16px; font-size: 18px; }
+  .con-scroll .galleria { padding-top: 20px; }
+  .galleria { margin-top: 56px; }
+  .scheda { --colonne: 10; }
+  .progetti { padding-bottom: 80px; }
+  .altro h2 { line-height: 1.15; }
+  .citazione { padding-block: 80px; }
+  .citazione blockquote { font-size: 38px; line-height: 1.4; }
+  .citazione br { display: none; }
+  .contatti { padding-block: 72px; }
+  .footer-note, .footer-link { grid-column: 1 / -1; }
+  .footer .footer-link { margin-top: 32px; }
+  .progetti h2 { margin-bottom: 8px; font-size: 44px; line-height: 1.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
